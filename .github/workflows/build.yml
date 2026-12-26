@@ -23,3 +23,6 @@ jobs:
 
       - name: Build
         run: dotnet build DevOpsPractice.Api/DevOpsPractice.Api.csproj --configuration Release --no-restore
+
+      - name: Test
+        run: dotnet test DevOpsPractice.Tests/DevOpsPractice.Tests.csproj --configuration Release
