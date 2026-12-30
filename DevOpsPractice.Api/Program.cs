@@ -39,6 +39,7 @@ app.MapGet("/config-check", (IConfiguration config) => Results.Ok(new
     message = config["Training:Message"] ?? "not set",
     hasSecret = !string.IsNullOrEmpty(config["Training:SecretKey"])
 }));
+app.MapGet("/log-test", (ILogger<Program> logger) => { logger.LogInformation("Log test called at {Time}", DateTime.UtcNow); logger.LogWarning("This is a training warning"); return Results.Ok(new { logged = true }); });
 app.MapHealthChecks("/health");
 app.Run();
 
