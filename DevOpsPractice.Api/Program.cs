@@ -1,8 +1,9 @@
-﻿var builder = WebApplication.CreateBuilder(args);
+var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+builder.Services.AddHealthChecks();
 
 var app = builder.Build();
 
@@ -38,6 +39,7 @@ app.MapGet("/config-check", (IConfiguration config) => Results.Ok(new
     message = config["Training:Message"] ?? "not set",
     hasSecret = !string.IsNullOrEmpty(config["Training:SecretKey"])
 }));
+app.MapHealthChecks("/health");
 app.Run();
 
 record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
